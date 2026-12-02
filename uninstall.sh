@@ -2,7 +2,7 @@
 # NAVI // uninstall
 # restores your previous configs (backed up at install time)
 # and removes everything navi-os installed.
-set -euo pipefail
+set -eu
 
 say() { printf '\033[32mNAVI\033[0m :: %s\n' "$*"; }
 

@@ -2,7 +2,7 @@
 # NAVI // screenshot — copies to the clipboard
 #   navi-shot.sh       region (slurp)
 #   navi-shot.sh -a    full active monitor
-set -euo pipefail
+set -eu
 
 mkdir -p "$HOME/Pictures"
 stamp=$(date +%Y%m%d-%H%M%S)

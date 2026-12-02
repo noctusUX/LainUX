@@ -7,13 +7,13 @@
 #  also works locally from a checkout:
 #    git clone https://github.com/noctusUX/LainUX && ./LainUX/install.sh
 # ─────────────────────────────────────────────────────────────
-set -euo pipefail
+set -eu
 
 REPO="https://github.com/noctusUX/LainUX"
 SRC=""
 TMP=""
 SUDO=""
-[ "$(id -u)" -ne 0 ] && SUDO="sudo"
+if [ "$(id -u)" -ne 0 ]; then SUDO="sudo"; fi
 
 say() { printf '\033[32mNAVI\033[0m :: %s\n' "$*"; }
 die() { printf '\033[31mNAVI\033[0m :: %s\n' "$*" >&2; exit 1; }
@@ -22,8 +22,11 @@ cleanup() { [ -n "$TMP" ] && rm -rf "$TMP"; }
 trap cleanup EXIT
 
 # ── 1. source files ─────────────────────────────────────────
-if [ "${BASH_SOURCE[0]:-}" != "" ] && [ -d "$(dirname "${BASH_SOURCE[0]}")/config" ]; then
-    SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# running as a file (./install.sh) → local checkout; piped in ($0 is sh) → clone
+case "$0" in
+    */install.sh) SRC="$(cd "$(dirname "$0")" && pwd)" ;;
+esac
+if [ -n "$SRC" ]; then
     say "installing from local checkout: $SRC"
 fi
 if [ -z "$SRC" ]; then

@@ -2,7 +2,7 @@
 # NAVI // background
 # the pale "screen". uses hyprpaper if you have it (AUR),
 # otherwise the session simply runs on black — still very lain.
-set -euo pipefail
+set -eu
 
 bg=""
 for cand in "$HOME/.navi/bg.png" "$HOME/.local/share/navi-os/bg.png"; do

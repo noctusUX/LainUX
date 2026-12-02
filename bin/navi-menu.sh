@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # NAVI // system menu
-set -euo pipefail
+set -eu
 
 WOFI_STYLE="$HOME/.config/navi/wofi.css"
 [ -f "$WOFI_STYLE" ] || WOFI_STYLE=""
