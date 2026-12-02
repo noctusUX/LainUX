@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+# ─────────────────────────────────────────────────────────────
+#  NAVI // status bar
+#  pale strip, green text, phosphor mono — the spine of the screen
+#
+#  left:   navi // v1.0
+#  center: time + date
+#  right:  workspace · battery · volume
+#  click:  L = terminal   R = system menu
+# ─────────────────────────────────────────────────────────────
+import datetime
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+
+BG    = "#f4f4f4"
+GREEN = "#0aa84a"
+TEXT  = "#0c5132"
+HEIGHT = 26
+FONT = ("Fira Code", 10)
+FONT_FB = ("DejaVu Sans Mono", 10)
+
+
+def sh(cmd, timeout=2):
+    try:
+        r = subprocess.run(cmd, shell=True, capture_output=True,
+                           text=True, timeout=timeout)
+        return r.stdout.strip()
+    except Exception:
+        return ""
+
+
+def which(*names):
+    for n in names:
+        p = shutil.which(n)
+        if p:
+            return p
+    return None
+
+
+class NaviBar:
+    def __init__(self):
+        import tkinter as tk
+        self.tk = tk
+        self.r = tk.Tk(className="NaviBar")
+        self.r.title("NAVI")
+        self.r.overrideredirect(True)
+        self.r.configure(bg=BG, highlightthickness=0)
+        self.r.geometry(
+            "%dx%d+0+0" % (self.r.winfo_screenwidth(), HEIGHT))
+        self.r.attributes("-topmost", True)
+
+        font = FONT if self._have_font(FONT[0]) else FONT_FB
+        for col in (0, 1, 2):
+            self.r.grid_columnconfigure(col, weight=1)
+
+        self.l = tk.Label(self.r, text="NAVI // v1.0",
+                          bg=BG, fg=GREEN, font=(font[0], font[1], "bold"))
+        self.c = tk.Label(self.r, text="--:--:--",
+                          bg=BG, fg=TEXT, font=font)
+        self.b = tk.Label(self.r, text="",
+                          bg=BG, fg=TEXT, font=font)
+        self.l.grid(row=0, column=0, sticky="w", padx=10)
+        self.c.grid(row=0, column=1, sticky="")
+        self.b.grid(row=0, column=2, sticky="e", padx=10)
+
+        self.r.bind("<Button-1>", lambda e: self.open_terminal())
+        self.r.bind("<Button-3>", lambda e: self.open_menu())
+        self.r.after(250, self.tick)
+
+    @staticmethod
+    def _have_font(name):
+        try:
+            import tkinter.font as tf
+            return name in tf.families()
+        except Exception:
+            return False
+
+    def ws(self):
+        try:
+            return json.loads(sh("hyprctl -j activeworkspace")).get("id", "?")
+        except Exception:
+            return "?"
+
+    def batt(self):
+        caps = []
+        for d in glob.glob("/sys/class/power_supply/BAT*"):
+            try:
+                with open(os.path.join(d, "capacity")) as f:
+                    caps.append(int(f.read().strip()))
+            except Exception:
+                pass
+        return "BAT %d%%" % min(caps) if caps else "PWR AC"
+
+    def vol(self):
+        m = re.search(r"(\d+)%", sh("pactl get-sink-volume @DEFAULT_SINK@"))
+        return "VOL %s%%" % m.group(1) if m else "VOL --"
+
+    def tick(self):
+        now = datetime.datetime.now()
+        self.c.config(text="%s  %s" % (
+            now.strftime("%H:%M:%S"), now.strftime("%a %d %b").lower()))
+        self.b.config(text="WS %s   %s   %s" % (self.ws(), self.batt(), self.vol()))
+        self.r.after(1000, self.tick)
+
+    def open_terminal(self):
+        t = which("kitty", "alacritty", "foot", "konsole", "gnome-terminal", "xterm")
+        if t:
+            subprocess.Popen([t], start_new_session=True,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def open_menu(self):
+        m = os.path.expanduser("~/.local/bin/navi-menu.sh")
+        if os.path.exists(m):
+            subprocess.Popen([m], start_new_session=True,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def run(self):
+        self.r.mainloop()
+
+
+if __name__ == "__main__":
+    NaviBar().run()

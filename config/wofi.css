@@ -1,0 +1,39 @@
+/* NAVI // wofi */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Fira Code", "DejaVu Sans Mono", monospace;
+    font-size: 13px;
+}
+
+window {
+    background-color: #f4f4f4;
+    padding: 0px;
+}
+
+#input {
+    background-color: #f4f4f4;
+    color: #111111;
+    padding: 8px 10px;
+    border-bottom: 2px solid #0aa84a;
+    caret-color: #0aa84a;
+}
+
+#inner-box {
+    background-color: #f4f4f4;
+}
+
+#scroller {
+    background-color: #f4f4f4;
+}
+
+#text {
+    background-color: transparent;
+    color: #1a1a1a;
+    padding: 5px 10px;
+}
+
+#text:selected {
+    background-color: #0aa84a;
+    color: #f4f4f4;
+}
