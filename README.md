@@ -1,7 +1,7 @@
-# NAVI
+# LainUX
 
 > *"I'm Navi. I'm here to help you."*
-> — a hyprland configuration styled after the Navi interface from **Serial Experiments Lain**
+> — a hyprland interface styled after Navi from **Serial Experiments Lain**
 
 Pale screen. Black terminal. Phosphor green mono. No rounding, no animation,
 no noise — just the interface.
@@ -21,13 +21,13 @@ no noise — just the interface.
 ## Install (Arch)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/USER/REPO/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/noctusUX/LainUX/main/install.sh | sh
 ```
 
 or from a checkout:
 
 ```sh
-git clone https://github.com/USER/REPO navi-os && ./navi-os/install.sh
+git clone https://github.com/noctusUX/LainUX && ./LainUX/install.sh
 ```
 
 The installer:
@@ -96,7 +96,7 @@ default) and swap `Fira Code` for `Terminus` in the kitty + hyprland configs.
 ## Uninstall
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/USER/REPO/main/uninstall.sh | sh
+curl -fsSL https://raw.githubusercontent.com/noctusUX/LainUX/main/uninstall.sh | sh
 ```
 
 Restores your pre-install configs from the backups and removes everything

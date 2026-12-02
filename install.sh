@@ -2,14 +2,14 @@
 # ─────────────────────────────────────────────────────────────
 #  NAVI // installer — arch linux
 #
-#    curl -fsSL https://raw.githubusercontent.com/USER/REPO/main/install.sh | sh
+#    curl -fsSL https://raw.githubusercontent.com/noctusUX/LainUX/main/install.sh | sh
 #
 #  also works locally from a checkout:
-#    git clone https://github.com/USER/REPO navi-os && ./navi-os/install.sh
+#    git clone https://github.com/noctusUX/LainUX && ./LainUX/install.sh
 # ─────────────────────────────────────────────────────────────
 set -euo pipefail
 
-REPO="https://github.com/USER/REPO"
+REPO="https://github.com/noctusUX/LainUX"
 SRC=""
 TMP=""
 SUDO=""
